@@ -22,11 +22,11 @@ const CAM: [number, number, number, number][] = [
 const SHAKES = [6.67, 7.0, 7.52, 14.35, 17.35, 25.95];
 export const camera = (t: number) => {
   const pick = (i: 1 | 2 | 3) => kf(t, CAM.map((c) => [c[0], c[i]] as [number, number]));
-  const k = SHAKES.reduce((a, s) => a + hit(t, s, 10), 0);
+  const k = SHAKES.reduce((a, s) => a + hit(t, s, 8) * clamp((t - s) / 0.07), 0);
   return {
     s: pick(1) * (1 + 0.012 * k),
-    x: pick(2) + Math.sin(t * 95) * 7 * k,
-    y: pick(3) + Math.cos(t * 83) * 6 * k,
+    x: pick(2) + Math.sin(t * 38) * 3.5 * k,
+    y: pick(3) + Math.sin(t * 31) * 3 * k,
   };
 };
 

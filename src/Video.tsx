@@ -116,7 +116,7 @@ export const EditingMotion: React.FC<Props> = (props) => {
   const {fps} = useVideoConfig();
   const t = frame / fps;
   const cam = camera(t);
-  const boil = (Math.floor(frame / 5) % 4) + 1; // redraw the "pencil line" every 5 frames
+  const boil = (Math.floor(frame / 8) % 3) + 1; // redraw the "pencil line" every 8 frames
   const glitch = between(t, 11.55, 11.95) || between(t, 14.05, 14.2);
   const split = glitch ? 5 + rnd(Math.floor(t * 15)) * 8 : 0;
   const world = <g transform={`translate(${cam.x} ${cam.y}) scale(${cam.s})`}><World t={t} {...props} /></g>;
@@ -125,7 +125,7 @@ export const EditingMotion: React.FC<Props> = (props) => {
       {props.withAudio && <Audio src={staticFile('audio.mp3')} />}
       <svg width={1280} height={720} viewBox="0 0 1280 720">
         <defs>
-          <filter id="boil" x="0" y="0" width="1280" height="720" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves={2} seed={boil} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={3.4} xChannelSelector="R" yChannelSelector="G" /></filter>
+          <filter id="boil" x="0" y="0" width="1280" height="720" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves={2} seed={boil} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={2} xChannelSelector="R" yChannelSelector="G" /></filter>
           <filter id="grain" x="0" y="0" width="1280" height="720" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves={2} seed={3} /><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .33  0 0 0 0 .28  .14 0 0 0 -.03" /></filter>
           <filter id="grey"><feColorMatrix type="saturate" values=".08" /></filter>
           <filter id="defocus"><feColorMatrix type="saturate" values=".1" /><feGaussianBlur stdDeviation={6} /></filter>

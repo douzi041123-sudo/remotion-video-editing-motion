@@ -21,6 +21,8 @@ npm run render   # 输出 out/editing-motion.mp4
 npm run still    # 输出封面 out/cover.png
 ```
 
+渲染并发固定为 1（见 `remotion.config.ts`）：多标签页同时渲染全屏 SVG 滤镜时，Chrome 可能截到错误画面，成片会闪帧，不建议调高。
+
 重新生成配乐（可选，需要 Python 3、numpy、ffmpeg）：`npm run audio`
 
 ## 分镜
