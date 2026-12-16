@@ -4,6 +4,8 @@
 
 ![封面](docs/cover.jpg)
 
+> 本仓库还有另一个动效：[welcome to AGI](welcome-to-agi/)（文字逐字弹入，复刻 GSAP SplitText），源码和运行方法见 [`welcome-to-agi/`](welcome-to-agi/)。
+
 - 1280×720 · 30fps · 900 帧（30 秒）· 120 BPM
 - 画面全部由 SVG 代码绘制，没有图片或视频素材
 - 配乐与音效由 `scripts/make_audio.py` 合成
